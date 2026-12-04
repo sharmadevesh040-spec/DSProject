@@ -12,7 +12,8 @@ from fastapi.testclient import TestClient
 from PIL import Image
 
 from app import api
-from app.streamlit_app import _b64_to_pil, _build_sample_post
+from app.samples import build_sample_post as _build_sample_post
+from app.streamlit_app import _b64_to_pil
 from db.database import VerificationDB
 from modules.config import load_config
 from modules.pipeline import ContentVerificationPipeline
@@ -91,6 +92,15 @@ class Phase7Tests(unittest.TestCase):
         self.assertTrue(len(b2) > 100)
         self.assertTrue(name2.endswith(".png"))
         self.assertIn("NASA", cap2)
+
+    def test_hf_gradio_fastapi_mount_routes(self) -> None:
+        import hf_app
+
+        client = TestClient(hf_app.app)
+        self.assertEqual(client.get("/").status_code, 200)
+        h = client.get("/health")
+        self.assertEqual(h.status_code, 200)
+        self.assertEqual(h.json()["status"], "ok")
 
 
 if __name__ == "__main__":

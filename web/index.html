@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multimodal Content Authenticity Verifier</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="shield">🛡️</span>
+      <div>
+        <h1>Multimodal Content Authenticity</h1>
+        <p class="subtitle">CLIP ViT-B/32 · ELA · EXIF/C2PA · RoBERTa · FAISS/MiniLM RAG · Grad-CAM · Calibrated Fusion</p>
+      </div>
+    </div>
+    <div class="api-bar">
+      <label for="apiUrlInput">Backend API</label>
+      <input id="apiUrlInput" type="url" value="https://deveshkanu09-dsproject.hf.space" />
+      <button id="checkHealthBtn" class="btn-secondary">Check Status</button>
+      <span id="healthBadge" class="badge badge-warn">Checking...</span>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="verify">Verify Content</button>
+    <button class="tab-btn" data-tab="history">Verification History</button>
+  </nav>
+
+  <main class="container">
+    <!-- VERIFY TAB -->
+    <section id="tab-verify" class="tab-panel active">
+      <div class="input-grid">
+        <div class="card">
+          <h2>1. Upload Image</h2>
+          <div id="dropZone" class="drop-zone">
+            <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+            <p id="dropText">Drag & drop JPG/PNG/WEBP here, or <strong>click to browse</strong></p>
+            <img id="previewImg" class="preview-img hidden" alt="Preview" />
+          </div>
+          <div class="demo-row">
+            <button id="demoSplicedBtn" class="btn-secondary">Demo: Spliced + Sensational</button>
+            <button id="demoClaimBtn" class="btn-secondary">Demo: Verified Climate Claim</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>2. Caption / Claim (Optional)</h2>
+          <textarea id="captionInput" rows="6" placeholder="Paste the accompanying post caption, news headline, or claim..."></textarea>
+          <label class="checkbox-row">
+            <input id="gradcamToggle" type="checkbox" checked />
+            <span>Generate Grad-CAM visual saliency overlay</span>
+          </label>
+          <button id="verifyBtn" class="btn-primary" disabled>Verify Authenticity</button>
+          <div id="statusMsg" class="status-msg"></div>
+        </div>
+      </div>
+
+      <!-- RESULTS -->
+      <div id="resultsSection" class="hidden">
+        <div id="verdictCard" class="verdict-card">
+          <div class="verdict-label">AUTHENTICITY VERDICT</div>
+          <div id="verdictTitle" class="verdict-title">—</div>
+          <p id="verdictDesc" class="verdict-desc"></p>
+          <div class="verdict-meta">
+            <span>Confidence: <strong id="confPct">0%</strong></span>
+            <span>Inauthenticity Risk: <strong id="riskVal">0.00</strong></span>
+            <span>Latency: <strong id="latencyVal">0 ms</strong></span>
+            <span>DB Record: <strong id="recordIdVal">—</strong></span>
+          </div>
+          <div class="progress-track">
+            <div id="confBar" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Visual Forensics &amp; Heatmap Overlays</h2>
+          <div class="visuals-grid">
+            <figure>
+              <img id="visOriginal" alt="Original input" />
+              <figcaption>Original Input</figcaption>
+            </figure>
+            <figure>
+              <img id="visGradcam" alt="Grad-CAM Overlay" />
+              <figcaption>Grad-CAM Saliency Overlay (ViT-B/32)</figcaption>
+            </figure>
+            <figure>
+              <img id="visEla" alt="ELA Map" />
+              <figcaption>Error Level Analysis (ELA) Map</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Signal Breakdown</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Signal</th>
+                  <th>Score</th>
+                  <th>Weight</th>
+                  <th>Contribution</th>
+                  <th>Flags</th>
+                </tr>
+              </thead>
+              <tbody id="signalTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Plain-English Verification Report</h2>
+          <pre id="explanationText" class="report-box"></pre>
+        </div>
+
+        <details class="card">
+          <summary>Detailed Evidence (Cross-Verification, RAG &amp; EXIF/C2PA)</summary>
+          <pre id="rawEvidenceJson" class="json-box"></pre>
+        </details>
+      </div>
+    </section>
+
+    <!-- HISTORY TAB -->
+    <section id="tab-history" class="tab-panel">
+      <div class="card">
+        <div class="history-header">
+          <h2>Verification Audit Log</h2>
+          <button id="refreshHistoryBtn" class="btn-secondary">Refresh History</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Timestamp</th>
+                <th>Filename</th>
+                <th>Verdict</th>
+                <th>Confidence</th>
+                <th>Image</th>
+                <th>ELA</th>
+                <th>Meta</th>
+                <th>Text</th>
+                <th>CrossVerify</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+name: Sync to Hugging Face Space
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  sync-space:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Hugging Face Hub SDK
+        run: pip install --upgrade "huggingface_hub>=2.0.0"
+
+      - name: Stage Space files and upload via OIDC Trusted Publisher
+        run: |
+          python - << 'EOF'
+          import shutil
+          from pathlib import Path
+          from huggingface_hub import HfApi
+          from huggingface_hub._oidc import oidc_login
+
+          stage = Path("/tmp/hf_space")
+          if stage.exists():
+              shutil.rmtree(stage)
+          stage.mkdir(parents=True)
+
+          # Copy runtime application files
+          for rel in [
+              "hf_app.py",
+              "config.yaml",
+              "requirements.txt",
+              "packages.txt",
+              ".env.example",
+              "modules",
+              "app",
+              "db",
+              "data",
+          ]:
+              src = Path(rel)
+              dst = stage / rel
+              if src.is_dir():
+                  shutil.copytree(
+                      src,
+                      dst,
+                      ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "*.sqlite", "*.db", "*.npz"),
+                  )
+              elif src.is_file():
+                  shutil.copy2(src, dst)
+
+          # Prepend Hugging Face Space YAML frontmatter to README.md
+          header = (
+              "---\n"
+              "title: DSProject\n"
+              "emoji: 🛡️\n"
+              "colorFrom: indigo\n"
+              "colorTo: green\n"
+              "sdk: gradio\n"
+              "sdk_version: 6.33.0\n"
+              "python_version: '3.12'\n"
+              "app_file: hf_app.py\n"
+              "pinned: false\n"
+              "license: apache-2.0\n"
+              "---\n\n"
+          )
+          readme_body = Path("README.md").read_text(encoding="utf-8")
+          (stage / "README.md").write_text(header + readme_body, encoding="utf-8")
+
+          tok = oidc_login(resource="spaces/Deveshkanu09/DSProject")["access_token"]
+          api = HfApi(token=tok)
+          api.upload_folder(
+              folder_path=str(stage),
+              repo_id="Deveshkanu09/DSProject",
+              repo_type="space",
+              commit_message="Sync DSProject from GitHub main",
+          )
+          print("Successfully synced to Hugging Face Space Deveshkanu09/DSProject")
+          EOF
