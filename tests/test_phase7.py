@@ -101,6 +101,11 @@ class Phase7Tests(unittest.TestCase):
         h = client.get("/health")
         self.assertEqual(h.status_code, 200)
         self.assertEqual(h.json()["status"], "ok")
+        hist = client.get("/history")
+        self.assertEqual(hist.status_code, 200)
+        base_app = hf_app._create_api_base_app()
+        route_paths = {getattr(r, "path", None) for r in base_app.routes}
+        self.assertTrue({"/health", "/verify", "/history", "/history/{record_id}"}.issubset(route_paths))
 
 
 if __name__ == "__main__":

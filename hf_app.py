@@ -24,17 +24,27 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
+# Disable Gradio Node SSR proxying so port 7860 is never bound twice on Spaces.
+os.environ.setdefault("GRADIO_SSR_MODE", "false")
+
 import gradio as gr
 import pandas as pd
-import uvicorn
 from PIL import Image
+from starlette.middleware.cors import CORSMiddleware
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from app.api import app as fastapi_app
-from app.api import get_db, get_pipeline
+from app.api import (
+    get_db,
+    get_pipeline,
+    health,
+    history_detail_endpoint,
+    history_endpoint,
+    verify_endpoint,
+)
 from app.samples import build_sample_post as _build_sample_post
 
 _VERDICT_COLORS = {
@@ -187,9 +197,31 @@ def build_gradio_blocks() -> gr.Blocks:
     return blocks
 
 
+def _create_api_base_app() -> gr.routes.App:
+    """Create a Gradio FastAPI App instance pre-wired with REST API routes and CORS."""
+    base_app = gr.routes.App()
+    base_app.add_api_route("/health", health, methods=["GET"])
+    base_app.add_api_route("/verify", verify_endpoint, methods=["POST"])
+    base_app.add_api_route("/history", history_endpoint, methods=["GET"])
+    base_app.add_api_route("/history/{record_id}", history_detail_endpoint, methods=["GET"])
+    base_app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["*"],
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+    return base_app
+
+
 demo = build_gradio_blocks()
-app = gr.mount_gradio_app(fastapi_app, demo, path="/")
+app = gr.mount_gradio_app(fastapi_app, build_gradio_blocks(), path="/", ssr_mode=False)
 
 if __name__ == "__main__":
     port = int(os.getenv("PORT", os.getenv("GRADIO_SERVER_PORT", "7860")))
-    uvicorn.run(app, host="0.0.0.0", port=port)
+    demo.launch(
+        server_name="0.0.0.0",
+        server_port=port,
+        ssr_mode=False,
+        strict_cors=False,
+        _app=_create_api_base_app(),
+    )
