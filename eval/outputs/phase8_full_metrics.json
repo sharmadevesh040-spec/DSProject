@@ -1,0 +1,730 @@
+{
+  "phase": "Phase 8 \u2014 Full Multi-Benchmark Evaluation & Calibration Report",
+  "backbone": "ViT-B-32 (openai)",
+  "device": "cpu",
+  "elapsed_seconds": 126.72,
+  "fusion_artifact": "C:\\myproject\\DSProject\\data\\artifacts\\fusion_model.joblib",
+  "fusion_training": {
+    "n_samples": 160,
+    "positive_rate": 0.5,
+    "calibration_method": "isotonic",
+    "feature_names": [
+      "image_synth_score",
+      "ela_tamper_score",
+      "metadata_risk_score",
+      "text_ai_score",
+      "sensationalism_score",
+      "crossverify_risk_score",
+      "clip_mismatch_risk",
+      "has_text",
+      "has_c2pa_valid_authentic",
+      "has_hard_ai_metadata",
+      "has_rag_contradiction",
+      "has_out_of_context_dup"
+    ],
+    "trained_at": "2026-12-04T14:49:42.615892+00:00"
+  },
+  "benchmarks": {
+    "cifake": {
+      "phase": "Phase 1 \u2014 CLIP Image Detector Baseline (CIFAKE)",
+      "dataset": "dragonintelligence/CIFAKE-image-dataset",
+      "backbone": "ViT-B-32 (openai)",
+      "device": "cpu",
+      "train_samples": 4000,
+      "test_samples": 1000,
+      "selected_logistic_c": 10.0,
+      "validation_sweep": {
+        "C=0.1": {
+          "n_samples": 600,
+          "threshold": 0.5,
+          "accuracy": 0.83,
+          "precision": 0.815287,
+          "recall": 0.853333,
+          "f1": 0.833876,
+          "roc_auc": 0.896322,
+          "ece": 0.216484,
+          "confusion_matrix": {
+            "matrix": [
+              [
+                242,
+                58
+              ],
+              [
+                44,
+                256
+              ]
+            ],
+            "tn": 242,
+            "fp": 58,
+            "fn": 44,
+            "tp": 256
+          }
+        },
+        "C=1.0": {
+          "n_samples": 600,
+          "threshold": 0.5,
+          "accuracy": 0.878333,
+          "precision": 0.867314,
+          "recall": 0.893333,
+          "f1": 0.880131,
+          "roc_auc": 0.9516,
+          "ece": 0.123936,
+          "confusion_matrix": {
+            "matrix": [
+              [
+                259,
+                41
+              ],
+              [
+                32,
+                268
+              ]
+            ],
+            "tn": 259,
+            "fp": 41,
+            "fn": 32,
+            "tp": 268
+          }
+        },
+        "C=5.0": {
+          "n_samples": 600,
+          "threshold": 0.5,
+          "accuracy": 0.911667,
+          "precision": 0.897106,
+          "recall": 0.93,
+          "f1": 0.913257,
+          "roc_auc": 0.966611,
+          "ece": 0.075174,
+          "confusion_matrix": {
+            "matrix": [
+              [
+                268,
+                32
+              ],
+              [
+                21,
+                279
+              ]
+            ],
+            "tn": 268,
+            "fp": 32,
+            "fn": 21,
+            "tp": 279
+          }
+        },
+        "C=10.0": {
+          "n_samples": 600,
+          "threshold": 0.5,
+          "accuracy": 0.908333,
+          "precision": 0.901639,
+          "recall": 0.916667,
+          "f1": 0.909091,
+          "roc_auc": 0.968656,
+          "ece": 0.051876,
+          "confusion_matrix": {
+            "matrix": [
+              [
+                270,
+                30
+              ],
+              [
+                25,
+                275
+              ]
+            ],
+            "tn": 270,
+            "fp": 30,
+            "fn": 25,
+            "tp": 275
+          }
+        }
+      },
+      "test_metrics": {
+        "n_samples": 1000,
+        "threshold": 0.5,
+        "accuracy": 0.928,
+        "precision": 0.942149,
+        "recall": 0.912,
+        "f1": 0.926829,
+        "roc_auc": 0.981092,
+        "ece": 0.06957,
+        "confusion_matrix": {
+          "matrix": [
+            [
+              472,
+              28
+            ],
+            [
+              44,
+              456
+            ]
+          ],
+          "tn": 472,
+          "fp": 28,
+          "fn": 44,
+          "tp": 456
+        }
+      },
+      "classifier_artifact": "C:\\myproject\\DSProject\\data\\artifacts\\clip_image_clf.joblib",
+      "plots": {
+        "confusion_matrix": "C:\\myproject\\DSProject\\eval\\outputs\\phase1_cifake_confusion_matrix.png",
+        "roc_and_calibration": "C:\\myproject\\DSProject\\eval\\outputs\\phase1_cifake_roc_calibration.png"
+      },
+      "smoke_check": {
+        "true_label": "synthetic",
+        "module_result": {
+          "score": 0.960526,
+          "flags": [
+            "HIGH_SYNTHETIC_PROBABILITY"
+          ],
+          "evidence": {
+            "backbone": "ViT-B-32 (openai)",
+            "device": "cpu",
+            "classifier_loaded": true,
+            "predicted_class": "synthetic",
+            "synthetic_probability": 0.960526,
+            "authentic_probability": 0.039474,
+            "raw_decision_margin": 3.191828,
+            "feature_dim": 512,
+            "classifier_metadata": {
+              "model_name": "ViT-B-32",
+              "pretrained": "openai",
+              "feature_dim": 512,
+              "train_samples": 4000,
+              "dataset": "CIFAKE",
+              "logistic_c": 10.0,
+              "trained_at": "2026-12-04T09:01:31.735489+00:00"
+            },
+            "inference_time_ms": 1707.2
+          }
+        }
+      }
+    },
+    "dfbench": {
+      "overall": {
+        "n_samples": 200,
+        "threshold": 0.5,
+        "accuracy": 0.505,
+        "precision": 0.502538,
+        "recall": 0.99,
+        "f1": 0.666667,
+        "roc_auc": 0.7469,
+        "ece": 0.481406,
+        "confusion_matrix": {
+          "matrix": [
+            [
+              2,
+              98
+            ],
+            [
+              1,
+              99
+            ]
+          ],
+          "tn": 2,
+          "fp": 98,
+          "fn": 1,
+          "tp": 99
+        }
+      },
+      "per_source": {
+        "Flickr8k_REAL": {
+          "n_samples": 100,
+          "true_label": 0,
+          "accuracy": 0.02,
+          "mean_score": 0.9609
+        },
+        "Flux.1-dev": {
+          "n_samples": 20,
+          "true_label": 1,
+          "accuracy": 0.95,
+          "mean_score": 0.962
+        },
+        "Kandinsky-3": {
+          "n_samples": 20,
+          "true_label": 1,
+          "accuracy": 1.0,
+          "mean_score": 0.9951
+        },
+        "Kolors": {
+          "n_samples": 20,
+          "true_label": 1,
+          "accuracy": 1.0,
+          "mean_score": 0.9953
+        },
+        "Playground": {
+          "n_samples": 20,
+          "true_label": 1,
+          "accuracy": 1.0,
+          "mean_score": 0.9938
+        },
+        "SD3.5-Large": {
+          "n_samples": 20,
+          "true_label": 1,
+          "accuracy": 1.0,
+          "mean_score": 0.9929
+        }
+      }
+    },
+    "casia_v2": {
+      "ela_metrics": {
+        "n_samples": 120,
+        "threshold": 0.5,
+        "accuracy": 0.508333,
+        "precision": 0.666667,
+        "recall": 0.033333,
+        "f1": 0.063492,
+        "roc_auc": 0.4075,
+        "ece": 0.439089,
+        "confusion_matrix": {
+          "matrix": [
+            [
+              59,
+              1
+            ],
+            [
+              58,
+              2
+            ]
+          ],
+          "tn": 59,
+          "fp": 1,
+          "fn": 58,
+          "tp": 2
+        }
+      },
+      "ela_metrics_thresh_035": {
+        "n_samples": 120,
+        "threshold": 0.35,
+        "accuracy": 0.5,
+        "precision": 0.5,
+        "recall": 0.033333,
+        "f1": 0.0625,
+        "roc_auc": 0.4075,
+        "ece": 0.439089,
+        "confusion_matrix": {
+          "matrix": [
+            [
+              58,
+              2
+            ],
+            [
+              58,
+              2
+            ]
+          ],
+          "tn": 58,
+          "fp": 2,
+          "fn": 58,
+          "tp": 2
+        }
+      }
+    },
+    "hc3": {
+      "n_samples": 200,
+      "threshold": 0.5,
+      "accuracy": 0.96,
+      "precision": 0.925926,
+      "recall": 1.0,
+      "f1": 0.961538,
+      "roc_auc": 1.0,
+      "ece": 0.036023,
+      "confusion_matrix": {
+        "matrix": [
+          [
+            92,
+            8
+          ],
+          [
+            0,
+            100
+          ]
+        ],
+        "tn": 92,
+        "fp": 8,
+        "fn": 0,
+        "tp": 100
+      }
+    },
+    "liar2": {
+      "sensationalism_metrics": {
+        "n_samples": 160,
+        "threshold": 0.15,
+        "accuracy": 0.5,
+        "precision": 0.5,
+        "recall": 0.0125,
+        "f1": 0.02439,
+        "roc_auc": 0.543672,
+        "ece": 0.491334,
+        "confusion_matrix": {
+          "matrix": [
+            [
+              79,
+              1
+            ],
+            [
+              79,
+              1
+            ]
+          ],
+          "tn": 79,
+          "fp": 1,
+          "fn": 79,
+          "tp": 1
+        }
+      },
+      "mean_ai_prob_true": 0.4556,
+      "mean_ai_prob_false": 0.4854
+    },
+    "fakeddit_multimodal": {
+      "uncalibrated_metrics": {
+        "n_samples": 160,
+        "threshold": 0.5,
+        "accuracy": 0.66875,
+        "precision": 0.690141,
+        "recall": 0.6125,
+        "f1": 0.649007,
+        "roc_auc": 0.755156,
+        "ece": 0.099281,
+        "confusion_matrix": {
+          "matrix": [
+            [
+              58,
+              22
+            ],
+            [
+              31,
+              49
+            ]
+          ],
+          "tn": 58,
+          "fp": 22,
+          "fn": 31,
+          "tp": 49
+        }
+      },
+      "calibrated_metrics": {
+        "n_samples": 160,
+        "threshold": 0.5,
+        "accuracy": 0.61875,
+        "precision": 0.827586,
+        "recall": 0.3,
+        "f1": 0.440367,
+        "roc_auc": 0.747969,
+        "ece": 0.009905,
+        "confusion_matrix": {
+          "matrix": [
+            [
+              75,
+              5
+            ],
+            [
+              56,
+              24
+            ]
+          ],
+          "tn": 75,
+          "fp": 5,
+          "fn": 56,
+          "tp": 24
+        }
+      },
+      "selective_abstention": {
+        "unverifiable_count": 0,
+        "abstention_rate": 0.0,
+        "decisive_count": 160,
+        "decisive_accuracy": 0.6188
+      },
+      "ablation": {
+        "Full Multimodal Fusion": {
+          "n_samples": 160,
+          "threshold": 0.5,
+          "accuracy": 0.61875,
+          "precision": 0.827586,
+          "recall": 0.3,
+          "f1": 0.440367,
+          "roc_auc": 0.747969,
+          "ece": 0.009905,
+          "confusion_matrix": {
+            "matrix": [
+              [
+                75,
+                5
+              ],
+              [
+                56,
+                24
+              ]
+            ],
+            "tn": 75,
+            "fp": 5,
+            "fn": 56,
+            "tp": 24
+          }
+        },
+        "CLIP Image Only": {
+          "n_samples": 160,
+          "threshold": 0.5,
+          "accuracy": 0.41875,
+          "precision": 0.441441,
+          "recall": 0.6125,
+          "f1": 0.513089,
+          "roc_auc": 0.36,
+          "ece": 0.391468,
+          "confusion_matrix": {
+            "matrix": [
+              [
+                18,
+                62
+              ],
+              [
+                31,
+                49
+              ]
+            ],
+            "tn": 18,
+            "fp": 62,
+            "fn": 31,
+            "tp": 49
+          }
+        },
+        "ELA Only": {
+          "n_samples": 160,
+          "threshold": 0.5,
+          "accuracy": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc_auc": 0.433828,
+          "ece": 0.458805,
+          "confusion_matrix": {
+            "matrix": [
+              [
+                80,
+                0
+              ],
+              [
+                80,
+                0
+              ]
+            ],
+            "tn": 80,
+            "fp": 0,
+            "fn": 80,
+            "tp": 0
+          }
+        },
+        "Metadata Only": {
+          "n_samples": 160,
+          "threshold": 0.5,
+          "accuracy": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc_auc": 0.5,
+          "ece": 0.12,
+          "confusion_matrix": {
+            "matrix": [
+              [
+                80,
+                0
+              ],
+              [
+                80,
+                0
+              ]
+            ],
+            "tn": 80,
+            "fp": 0,
+            "fn": 80,
+            "tp": 0
+          }
+        },
+        "Text AI Only": {
+          "n_samples": 160,
+          "threshold": 0.5,
+          "accuracy": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc_auc": 0.411953,
+          "ece": 0.499704,
+          "confusion_matrix": {
+            "matrix": [
+              [
+                80,
+                0
+              ],
+              [
+                80,
+                0
+              ]
+            ],
+            "tn": 80,
+            "fp": 0,
+            "fn": 80,
+            "tp": 0
+          }
+        },
+        "Cross-Verify Only": {
+          "n_samples": 160,
+          "threshold": 0.5,
+          "accuracy": 0.51875,
+          "precision": 0.8,
+          "recall": 0.05,
+          "f1": 0.094118,
+          "roc_auc": 0.734844,
+          "ece": 0.209725,
+          "confusion_matrix": {
+            "matrix": [
+              [
+                79,
+                1
+              ],
+              [
+                76,
+                4
+              ]
+            ],
+            "tn": 79,
+            "fp": 1,
+            "fn": 76,
+            "tp": 4
+          }
+        }
+      }
+    }
+  },
+  "robustness": {
+    "Clean": {
+      "n_samples": 160,
+      "threshold": 0.5,
+      "accuracy": 0.925,
+      "precision": 0.972222,
+      "recall": 0.875,
+      "f1": 0.921053,
+      "roc_auc": 0.976719,
+      "ece": 0.081137,
+      "confusion_matrix": {
+        "matrix": [
+          [
+            78,
+            2
+          ],
+          [
+            10,
+            70
+          ]
+        ],
+        "tn": 78,
+        "fp": 2,
+        "fn": 10,
+        "tp": 70
+      }
+    },
+    "JPEG Q=50": {
+      "n_samples": 160,
+      "threshold": 0.5,
+      "accuracy": 0.83125,
+      "precision": 0.907692,
+      "recall": 0.7375,
+      "f1": 0.813793,
+      "roc_auc": 0.960781,
+      "ece": 0.118477,
+      "confusion_matrix": {
+        "matrix": [
+          [
+            74,
+            6
+          ],
+          [
+            21,
+            59
+          ]
+        ],
+        "tn": 74,
+        "fp": 6,
+        "fn": 21,
+        "tp": 59
+      }
+    },
+    "JPEG Q=25": {
+      "n_samples": 160,
+      "threshold": 0.5,
+      "accuracy": 0.7625,
+      "precision": 0.903846,
+      "recall": 0.5875,
+      "f1": 0.712121,
+      "roc_auc": 0.861563,
+      "ece": 0.140041,
+      "confusion_matrix": {
+        "matrix": [
+          [
+            75,
+            5
+          ],
+          [
+            33,
+            47
+          ]
+        ],
+        "tn": 75,
+        "fp": 5,
+        "fn": 33,
+        "tp": 47
+      }
+    },
+    "Resize 0.5x": {
+      "n_samples": 160,
+      "threshold": 0.5,
+      "accuracy": 0.775,
+      "precision": 0.958333,
+      "recall": 0.575,
+      "f1": 0.71875,
+      "roc_auc": 0.90625,
+      "ece": 0.158743,
+      "confusion_matrix": {
+        "matrix": [
+          [
+            78,
+            2
+          ],
+          [
+            34,
+            46
+          ]
+        ],
+        "tn": 78,
+        "fp": 2,
+        "fn": 34,
+        "tp": 46
+      }
+    },
+    "Screenshot Sim": {
+      "n_samples": 160,
+      "threshold": 0.5,
+      "accuracy": 0.875,
+      "precision": 0.983871,
+      "recall": 0.7625,
+      "f1": 0.859155,
+      "roc_auc": 0.962813,
+      "ece": 0.135852,
+      "confusion_matrix": {
+        "matrix": [
+          [
+            79,
+            1
+          ],
+          [
+            19,
+            61
+          ]
+        ],
+        "tn": 79,
+        "fp": 1,
+        "fn": 19,
+        "tp": 61
+      }
+    }
+  }
+}

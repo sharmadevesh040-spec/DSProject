@@ -13,8 +13,13 @@ venv/
 # Datasets, caches, and generated artifacts
 data/raw/
 data/cache/
-data/artifacts/
-eval/outputs/
+data/artifacts/*
+!data/artifacts/*.joblib
+!data/artifacts/faiss_kb_*
+eval/outputs/*
+!eval/outputs/*.md
+!eval/outputs/*.json
+!eval/outputs/*.png
 db/*.sqlite
 db/*.db
 

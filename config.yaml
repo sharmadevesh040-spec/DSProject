@@ -136,6 +136,24 @@ evaluation:
     max_test_samples: 1000
     val_split: 0.15
     cache_embeddings: true
+  dfbench:
+    hf_dataset_id: "IntMeGroup/DFBench"
+    per_generator: 20
+  casia_v2:
+    hf_dataset_id: "KhangTruong/Casia-v2.0"
+    per_class: 60
+  hc3:
+    hf_dataset_id: "Hello-SimpleAI/HC3"
+    per_class: 100
+  liar2:
+    hf_dataset_id: "chengxuphd/liar2"
+    per_class: 80
+  fakeddit:
+    hf_dataset_id: "ams-99/fakeddit_9k"
+    train_samples: 160
+    test_samples: 160
+  robustness:
+    cifake_samples: 160
 
 app:
   api_host: "127.0.0.1"

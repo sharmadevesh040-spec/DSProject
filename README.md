@@ -2,7 +2,7 @@
 
 A proof-of-concept multimodal content-verification system that analyses an image (plus optional caption/text) and returns a calibrated verdict—`AUTHENTIC`, `MANIPULATED`, `SYNTHETIC`, or `UNVERIFIABLE`—along with confidence calibration and a human-readable explanation of every signal.
 
-> **Current Status:** Phase 7 (FastAPI Backend + Streamlit Interactive UI)
+> **Current Status:** Phase 8 Complete (Full Multi-Benchmark Evaluation, Calibration, Robustness & Ablation Report)
 
 ---
 
@@ -30,10 +30,16 @@ DSProject/
 ├── app/
 │   ├── api.py               # Phase 7: FastAPI REST backend (/verify, /history, /health)
 │   └── streamlit_app.py     # Phase 7: Streamlit UI (upload, verdict, overlays, history)
-├── eval/                    # Phase 1 & Phase 8: Dataset evaluation & plots
-├── db/                      # Phase 6: SQLite verification history logger
+├── eval/
+│   ├── metrics.py           # Binary metrics, ECE, ROC & calibration plotting
+│   ├── eval_cifake.py       # Phase 1: CIFAKE training & evaluation
+│   ├── benchmark_loaders.py # Phase 8: CIFAKE, DFBench, CASIA v2, HC3, LIAR2, Fakeddit loaders
+│   └── eval_full.py         # Phase 8: Unseen generators, robustness, calibration & ablation
 ├── data/                    # Raw datasets, cached embeddings, artifacts, RAG KB
 ├── notebooks/               # Exploratory analysis notebooks
+├── tests/                   # Phase 1-8 unit and integration tests
+├── Dockerfile               # Full container deployment (FastAPI + Streamlit)
+├── packages.txt             # System libraries for headless OpenCV on Linux cloud hosts
 ├── config.yaml              # Paths, model backbones, thresholds, runtime device
 ├── requirements.txt         # Python dependencies
 ├── .env.example             # Template for API keys (never commit .env)
@@ -98,4 +104,17 @@ Every analysis module returns a standardized dictionary:
 - **Fusion & Calibration:** Pedregosa, F. et al. (2011). *Scikit-learn: Machine Learning in Python* (`LogisticRegression`, `IsotonicRegression`), and Guo, C. et al. (2017). *On Calibration of Modern Neural Networks* (Temperature Scaling).
 - **Visual Explanations (Grad-CAM):** Selvaraju, R. R. et al. (2017). *Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization* (ICCV 2017), implemented via `pytorch-grad-cam` (Gildenblat et al., [GitHub](https://github.com/jacobgil/pytorch-grad-cam)).
 - **Backend & Web UI:** `FastAPI` (Ramírez, S.) and `Streamlit`.
-- **Additional planned stack (Phase 8):** multi-benchmark evaluations (DFBench, CASIA v2, HC3/LIAR, Fakeddit).
+- **Evaluation Benchmarks:**
+  - **DFBench:** Deepfake / AI-Generated Image Benchmark (`IntMeGroup/DFBench`: Flux.1-dev, SD3.5-Large, Kandinsky-3, Playground, Kolors, Flickr8k).
+  - **CASIA v2:** Dong, J., Wang, W., & Tan, T. (2013). *CASIA Image Tampering Detection Evaluation Database* (`KhangTruong/Casia-v2.0`).
+  - **LIAR / LIAR2:** Wang, W. Y. (2017) & Xu, C., & Kechadi, M.-T. (2024). *LIAR2 Fake News Detection Benchmark* (`chengxuphd/liar2`, IEEE Access).
+  - **Fakeddit:** Nakamura, K., Levy, S., & Wang, W. Y. (2020). *Fakeddit: A New Multimodal Benchmark Dataset for Fine-grained Fake News Detection* (LREC 2020; balanced subset `ams-99/fakeddit_9k`).
+
+---
+
+## Run Full Phase 8 Benchmark Suite
+
+```bash
+python eval/eval_full.py
+```
+Outputs metrics JSON, 7 diagnostic plots, and `eval/outputs/PHASE8_RESULTS_REPORT.md`.

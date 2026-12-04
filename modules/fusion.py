@@ -506,11 +506,26 @@ class FusionEngine:
             flags.append("WEAK_OR_INSUFFICIENT_SIGNALS")
 
         # Determine final 4-way verdict and calibrated verdict confidence
+        has_hard_override = (
+            feat_dict["has_hard_ai_metadata"] > 0
+            or feat_dict["has_rag_contradiction"] > 0
+            or feat_dict["has_out_of_context_dup"] > 0
+            or "C2PA_VALIDATION_FAILED" in set(metadata_result.get("flags", []))
+        )
+        is_inauthentic = (
+            (cal_prob >= 0.50 or has_hard_override)
+            if used_trained
+            else (
+                cal_prob >= 0.50
+                or max(p_synthetic, p_manipulated) >= max(self.synthetic_threshold, self.manipulated_threshold)
+            )
+        )
+
         if has_conflict or is_weak:
             verdict = "UNVERIFIABLE"
             confidence = float(min(self.unverifiable_threshold - 0.01, max(0.25, 1.0 - spread * 0.5)))
             flags.append("VERDICT_UNVERIFIABLE")
-        elif cal_prob >= 0.50 or max(p_synthetic, p_manipulated) >= max(self.synthetic_threshold, self.manipulated_threshold):
+        elif is_inauthentic:
             # Distinguish SYNTHETIC vs MANIPULATED
             if p_synthetic >= self.synthetic_threshold and p_synthetic >= p_manipulated:
                 verdict = "SYNTHETIC"

@@ -1,0 +1,146 @@
+{
+  "kb_digest": "d13e2d1a8ee8b97b",
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "records": [
+    {
+      "id": "kb_001",
+      "source": "Associated Press / Fact Check",
+      "category": "viral_ai_image",
+      "verdict": "debunked",
+      "text": "Viral images showing Pope Francis wearing a white Balenciaga puffer jacket in March 2023 were AI-generated using Midjourney and are not authentic photographs."
+    },
+    {
+      "id": "kb_002",
+      "source": "Reuters / Pentagon Official Statement",
+      "category": "viral_ai_image",
+      "verdict": "debunked",
+      "text": "An image circulated on social media in May 2023 claiming to show a large explosion near the Pentagon was AI-generated; the Department of Defense confirmed no explosion occurred at the Pentagon."
+    },
+    {
+      "id": "kb_003",
+      "source": "Snopes / NOAA Archive",
+      "category": "out_of_context_image",
+      "verdict": "debunked",
+      "text": "Photos claiming to show a shark swimming down a flooded highway during recent hurricanes are digitally manipulated composites originating from a 2005 Africa Geographic photo spliced onto a flooded street."
+    },
+    {
+      "id": "kb_004",
+      "source": "Associated Press",
+      "category": "out_of_context_image",
+      "verdict": "debunked",
+      "text": "Images of former US President Donald Trump being tackled and arrested by NYPD officers in March 2023 were fabricated with generative AI tools before any court appearance."
+    },
+    {
+      "id": "kb_005",
+      "source": "NASA Earth Observatory",
+      "category": "climate_science",
+      "verdict": "verified",
+      "text": "NASA and NOAA confirmed that 2023 was the warmest calendar year on record globally since modern temperature record-keeping began in 1880."
+    },
+    {
+      "id": "kb_006",
+      "source": "World Health Organization (WHO)",
+      "category": "public_health",
+      "verdict": "verified",
+      "text": "Standard mRNA COVID-19 vaccines do not alter human DNA and do not contain microchips or tracking devices, according to WHO and CDC clinical evaluations."
+    },
+    {
+      "id": "kb_007",
+      "source": "World Health Organization (WHO)",
+      "category": "public_health",
+      "verdict": "debunked",
+      "text": "Drinking bleach or chlorine dioxide solutions does not cure viral infections and causes severe, potentially fatal internal injury."
+    },
+    {
+      "id": "kb_008",
+      "source": "NASA Apollo Archive",
+      "category": "space_history",
+      "verdict": "verified",
+      "text": "NASA's Apollo 11 mission landed astronauts Neil Armstrong and Buzz Aldrin on the Moon on July 20, 1969, verified by independent telemetry, retroreflectors, and lunar samples."
+    },
+    {
+      "id": "kb_009",
+      "source": "USGS Earthquake Hazards Program",
+      "category": "geology",
+      "verdict": "verified",
+      "text": "No scientific method currently exists to predict the exact date, time, and magnitude of major earthquakes days or weeks in advance."
+    },
+    {
+      "id": "kb_010",
+      "source": "Reuters Fact Check",
+      "category": "out_of_context_image",
+      "verdict": "debunked",
+      "text": "Nighttime footage of massive explosions circulated as breaking news from active conflicts has frequently been traced back to older 2015 Tianjin industrial warehouse blast videos or video game clips from Arma 3."
+    },
+    {
+      "id": "kb_011",
+      "source": "European Central Bank (ECB)",
+      "category": "economics",
+      "verdict": "verified",
+      "text": "The European Central Bank sets benchmark Eurozone policy interest rates and raised rates across 2022 and 2023 to combat elevated inflation before easing in mid-2024."
+    },
+    {
+      "id": "kb_012",
+      "source": "AFP Fact Check",
+      "category": "viral_ai_image",
+      "verdict": "debunked",
+      "text": "Viral satellite photos claiming to show a giant human skeleton or sunken alien structure beneath Antarctica were digitally fabricated and do not match verified Antarctic survey imagery."
+    },
+    {
+      "id": "kb_013",
+      "source": "National Hurricane Center (NOAA)",
+      "category": "weather",
+      "verdict": "verified",
+      "text": "Hurricane categories on the Saffir-Simpson scale range from Category 1 to Category 5 based strictly on sustained surface wind speed; there is no official Category 6."
+    },
+    {
+      "id": "kb_014",
+      "source": "PolitiFact / Election Officials",
+      "category": "civic_process",
+      "verdict": "verified",
+      "text": "In United States federal elections, paper ballot backups and post-election audits are used across nearly all jurisdictions to verify electronic tabulation accuracy."
+    },
+    {
+      "id": "kb_015",
+      "source": "AP News / Aviation Safety",
+      "category": "out_of_context_image",
+      "verdict": "debunked",
+      "text": "Dramatic photographs showing lightning striking commercial airliners next to towering tornadoes are frequently composite edits combining separate stock images."
+    },
+    {
+      "id": "kb_016",
+      "source": "UNESCO / C2PA Standards",
+      "category": "media_literacy",
+      "verdict": "verified",
+      "text": "Social media platforms routinely strip EXIF camera metadata during image upload compression, so missing EXIF metadata alone does not prove an image was forged."
+    },
+    {
+      "id": "kb_017",
+      "source": "USGS / Natural History",
+      "category": "nature",
+      "verdict": "verified",
+      "text": "Mount Everest's officially agreed elevation above sea level, jointly surveyed by Nepal and China in 2020, is 8,848.86 meters."
+    },
+    {
+      "id": "kb_018",
+      "source": "Reuters / Eiffel Tower Administration",
+      "category": "viral_ai_image",
+      "verdict": "debunked",
+      "text": "Images claiming to show the Eiffel Tower engulfed in flames or collapsed in 2024 are fake AI-generated and manipulated composites; no fire destroyed the monument."
+    },
+    {
+      "id": "kb_019",
+      "source": "World Meteorological Organization",
+      "category": "climate_science",
+      "verdict": "verified",
+      "text": "Global atmospheric carbon dioxide concentrations have risen above 420 parts per million in recent measurements, exceeding pre-industrial levels of roughly 280 ppm."
+    },
+    {
+      "id": "kb_020",
+      "source": "BBC Verify",
+      "category": "out_of_context_image",
+      "verdict": "debunked",
+      "text": "Photos purporting to show desert snowstorms in Cairo or pyramids covered in deep snow are often either CGI edits or mislabeled scenes from theme parks and miniature models."
+    }
+  ]
+}

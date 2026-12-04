@@ -1,0 +1,175 @@
+{
+  "phase": "Phase 1 \u2014 CLIP Image Detector Baseline (CIFAKE)",
+  "dataset": "dragonintelligence/CIFAKE-image-dataset",
+  "backbone": "ViT-B-32 (openai)",
+  "device": "cpu",
+  "train_samples": 4000,
+  "test_samples": 1000,
+  "selected_logistic_c": 10.0,
+  "validation_sweep": {
+    "C=0.1": {
+      "n_samples": 600,
+      "threshold": 0.5,
+      "accuracy": 0.83,
+      "precision": 0.815287,
+      "recall": 0.853333,
+      "f1": 0.833876,
+      "roc_auc": 0.896322,
+      "ece": 0.216484,
+      "confusion_matrix": {
+        "matrix": [
+          [
+            242,
+            58
+          ],
+          [
+            44,
+            256
+          ]
+        ],
+        "tn": 242,
+        "fp": 58,
+        "fn": 44,
+        "tp": 256
+      }
+    },
+    "C=1.0": {
+      "n_samples": 600,
+      "threshold": 0.5,
+      "accuracy": 0.878333,
+      "precision": 0.867314,
+      "recall": 0.893333,
+      "f1": 0.880131,
+      "roc_auc": 0.9516,
+      "ece": 0.123936,
+      "confusion_matrix": {
+        "matrix": [
+          [
+            259,
+            41
+          ],
+          [
+            32,
+            268
+          ]
+        ],
+        "tn": 259,
+        "fp": 41,
+        "fn": 32,
+        "tp": 268
+      }
+    },
+    "C=5.0": {
+      "n_samples": 600,
+      "threshold": 0.5,
+      "accuracy": 0.911667,
+      "precision": 0.897106,
+      "recall": 0.93,
+      "f1": 0.913257,
+      "roc_auc": 0.966611,
+      "ece": 0.075174,
+      "confusion_matrix": {
+        "matrix": [
+          [
+            268,
+            32
+          ],
+          [
+            21,
+            279
+          ]
+        ],
+        "tn": 268,
+        "fp": 32,
+        "fn": 21,
+        "tp": 279
+      }
+    },
+    "C=10.0": {
+      "n_samples": 600,
+      "threshold": 0.5,
+      "accuracy": 0.908333,
+      "precision": 0.901639,
+      "recall": 0.916667,
+      "f1": 0.909091,
+      "roc_auc": 0.968656,
+      "ece": 0.051876,
+      "confusion_matrix": {
+        "matrix": [
+          [
+            270,
+            30
+          ],
+          [
+            25,
+            275
+          ]
+        ],
+        "tn": 270,
+        "fp": 30,
+        "fn": 25,
+        "tp": 275
+      }
+    }
+  },
+  "test_metrics": {
+    "n_samples": 1000,
+    "threshold": 0.5,
+    "accuracy": 0.928,
+    "precision": 0.942149,
+    "recall": 0.912,
+    "f1": 0.926829,
+    "roc_auc": 0.981092,
+    "ece": 0.06957,
+    "confusion_matrix": {
+      "matrix": [
+        [
+          472,
+          28
+        ],
+        [
+          44,
+          456
+        ]
+      ],
+      "tn": 472,
+      "fp": 28,
+      "fn": 44,
+      "tp": 456
+    }
+  },
+  "classifier_artifact": "C:\\myproject\\DSProject\\data\\artifacts\\clip_image_clf.joblib",
+  "plots": {
+    "confusion_matrix": "C:\\myproject\\DSProject\\eval\\outputs\\phase1_cifake_confusion_matrix.png",
+    "roc_and_calibration": "C:\\myproject\\DSProject\\eval\\outputs\\phase1_cifake_roc_calibration.png"
+  },
+  "smoke_check": {
+    "true_label": "synthetic",
+    "module_result": {
+      "score": 0.960526,
+      "flags": [
+        "HIGH_SYNTHETIC_PROBABILITY"
+      ],
+      "evidence": {
+        "backbone": "ViT-B-32 (openai)",
+        "device": "cpu",
+        "classifier_loaded": true,
+        "predicted_class": "synthetic",
+        "synthetic_probability": 0.960526,
+        "authentic_probability": 0.039474,
+        "raw_decision_margin": 3.191828,
+        "feature_dim": 512,
+        "classifier_metadata": {
+          "model_name": "ViT-B-32",
+          "pretrained": "openai",
+          "feature_dim": 512,
+          "train_samples": 4000,
+          "dataset": "CIFAKE",
+          "logistic_c": 10.0,
+          "trained_at": "2026-12-04T09:01:31.735489+00:00"
+        },
+        "inference_time_ms": 1707.2
+      }
+    }
+  }
+}
