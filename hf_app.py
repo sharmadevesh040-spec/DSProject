@@ -8,6 +8,16 @@ Serves:
 
 from __future__ import annotations
 
+try:
+    import spaces  # Must be imported before torch/transformers on Hugging Face ZeroGPU
+except ImportError:
+    class _SpacesFallback:
+        @staticmethod
+        def GPU(fn=None, **_kwargs):
+            return fn if fn is not None else (lambda f: f)
+
+    spaces = _SpacesFallback()  # type: ignore[assignment]
+
 import os
 import sys
 import tempfile
@@ -50,6 +60,7 @@ def _format_verdict_html(verdict: str, confidence: float, inauth_prob: float, la
     """
 
 
+@spaces.GPU
 def run_gradio_verify(
     image: Image.Image | None,
     caption: str,
