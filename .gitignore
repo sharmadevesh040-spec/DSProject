@@ -1,0 +1,28 @@
+# Environment & secrets
+.env
+*.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+
+# Datasets, caches, and generated artifacts
+data/raw/
+data/cache/
+data/artifacts/
+eval/outputs/
+db/*.sqlite
+db/*.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

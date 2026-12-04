@@ -1,0 +1,144 @@
+# ==============================================================================
+# Multimodal AI System for Digital Content Authenticity - Configuration
+# ==============================================================================
+
+project:
+  name: "Multimodal Content Authenticity Verifier"
+  version: "0.1.0"
+  random_seed: 42
+
+runtime:
+  # User-selected CPU-only default; set to "auto" or "cuda" if GPU is available.
+  device: "cpu"
+  num_workers: 0
+
+paths:
+  data_dir: "data"
+  raw_data_dir: "data/raw"
+  cache_dir: "data/cache"
+  artifacts_dir: "data/artifacts"
+  knowledge_base_dir: "data/knowledge_base"
+  eval_outputs_dir: "eval/outputs"
+  db_path: "db/authenticity.sqlite"
+
+image_detector:
+  # UniversalFakeDetect-style CLIP + linear/logistic probe
+  # CPU-only default: ViT-B-32 (OpenAI CLIP weights); switch to ViT-L-14 on GPU.
+  model_name: "ViT-B-32"
+  pretrained: "openai"
+  classifier_path: "data/artifacts/clip_image_clf.joblib"
+  batch_size: 32
+  logistic_c: 1.0
+  max_iter: 1000
+  thresholds:
+    synthetic_high: 0.75
+    synthetic_suspicious: 0.50
+    uncertain_margin: 0.15
+
+ela:
+  jpeg_quality: 90
+  scale_factor: 15
+  grid_size: 8
+  thresholds:
+    suspicious: 0.50
+    high_tamper: 0.75
+
+metadata:
+  editing_software_keywords:
+    - "photoshop"
+    - "gimp"
+    - "lightroom"
+    - "snapseed"
+    - "picsart"
+    - "canva"
+    - "illustrator"
+    - "affinity"
+  ai_generator_keywords:
+    - "midjourney"
+    - "stable diffusion"
+    - "dall-e"
+    - "comfyui"
+    - "automatic1111"
+    - "novelai"
+    - "firefly"
+  thresholds:
+    suspicious: 0.50
+
+text_detector:
+  model_name: "Hello-SimpleAI/chatgpt-detector-roberta"
+  max_length: 512
+  thresholds:
+    ai_text_high: 0.75
+    ai_text_suspicious: 0.50
+    sensational_high: 0.60
+    sensational_suspicious: 0.35
+  sensational_phrases:
+    - "breaking"
+    - "shocking"
+    - "must see"
+    - "share before deleted"
+    - "they don't want you to know"
+    - "coverup"
+    - "cover-up"
+    - "bombshell"
+    - "miracle"
+    - "unbelievable"
+    - "exposed"
+    - "100% proof"
+    - "mainstream media won't"
+    - "urgent"
+    - "wake up"
+    - "share now"
+
+crossverify:
+  clip_similarity_low: 0.20
+  clip_similarity_high: 0.30
+  near_duplicate_threshold: 0.92
+  rag_similarity_threshold: 0.45
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+  faiss_top_k: 5
+  kb_path: "data/knowledge_base/trusted_facts.json"
+  faiss_kb_index_path: "data/artifacts/faiss_kb_index.index"
+  faiss_kb_meta_path: "data/artifacts/faiss_kb_meta.json"
+  faiss_image_index_path: "data/artifacts/faiss_image_index.index"
+  faiss_image_meta_path: "data/artifacts/faiss_image_meta.json"
+
+fusion:
+  verdicts:
+    - "AUTHENTIC"
+    - "MANIPULATED"
+    - "SYNTHETIC"
+    - "UNVERIFIABLE"
+  model_path: "data/artifacts/fusion_model.joblib"
+  calibration_method: "isotonic"
+  unverifiable_confidence_threshold: 0.55
+  synthetic_threshold: 0.55
+  manipulated_threshold: 0.50
+  conflict_delta_threshold: 0.55
+  signal_weights:
+    image_detector: 0.36
+    ela: 0.22
+    metadata: 0.14
+    text_detector: 0.10
+    crossverify: 0.18
+
+llm:
+  provider: "gemini"
+  gemini_model: "gemini-2.5-flash"
+  temperature: 0.2
+  max_tokens: 1024
+
+evaluation:
+  cifake:
+    hf_dataset_id: "dragonintelligence/CIFAKE-image-dataset"
+    # Subset defaults sized for fast CPU turnaround; pass --full for complete dataset
+    max_train_samples: 4000
+    max_test_samples: 1000
+    val_split: 0.15
+    cache_embeddings: true
+
+app:
+  api_host: "127.0.0.1"
+  api_port: 8000
+  ui_port: 8501
+  api_url: "http://127.0.0.1:8000"
