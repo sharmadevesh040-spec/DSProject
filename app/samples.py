@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import io
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 
 def pil_to_png_bytes(img: Image.Image) -> bytes:
@@ -41,10 +41,17 @@ def build_sample_post(kind: str) -> tuple[bytes, str, str]:
             "BREAKING!! SHOCKING COVERUP EXPOSED AT THE PORT!! SHARE NOW!!",
         )
 
-    img = Image.new("RGB", (224, 224), color=(240, 245, 255))
+    rng = np.random.default_rng(19)
+    y_g, x_g = np.mgrid[0:224, 0:224]
+    sky_r = (210 + 0.14 * y_g + rng.normal(0, 1.5, (224, 224))).clip(0, 255)
+    sky_g = (225 + 0.10 * y_g + rng.normal(0, 1.5, (224, 224))).clip(0, 255)
+    sky_b = (248 - 0.05 * x_g + rng.normal(0, 1.5, (224, 224))).clip(0, 255)
+    arr = np.stack([sky_r, sky_g, sky_b], axis=-1).astype(np.uint8)
+    img = Image.fromarray(arr, mode="RGB")
     draw = ImageDraw.Draw(img)
-    draw.rectangle((0, 140, 224, 224), fill=(35, 110, 65))
-    draw.ellipse((150, 25, 195, 70), fill=(250, 200, 40))
+    draw.rectangle((0, 140, 224, 224), fill=(52, 118, 76))
+    draw.ellipse((150, 25, 195, 70), fill=(240, 196, 72))
+    img = img.filter(ImageFilter.GaussianBlur(radius=1.8))
     return (
         pil_to_png_bytes(img),
         "demo_claim.png",

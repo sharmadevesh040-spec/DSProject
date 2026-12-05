@@ -171,7 +171,9 @@ def build_gradio_blocks() -> gr.Blocks:
                         placeholder="Paste the accompanying post caption or claim...",
                     )
                     gradcam_chk = gr.Checkbox(value=True, label="Generate Grad-CAM saliency overlay")
-                    verify_btn = gr.Button("Verify Content", variant="primary")
+                    with gr.Row():
+                        verify_btn = gr.Button("Verify Content", variant="primary")
+                        clear_btn = gr.Button("Clear")
 
             verdict_html = gr.HTML(label="Verdict")
             with gr.Row():
@@ -183,6 +185,7 @@ def build_gradio_blocks() -> gr.Blocks:
 
             demo_splice_btn.click(fn=lambda: load_demo("spliced_demo"), outputs=[img_in, cap_in])
             demo_claim_btn.click(fn=lambda: load_demo("verified_demo"), outputs=[img_in, cap_in])
+            clear_btn.click(fn=lambda: (None, ""), outputs=[img_in, cap_in])
             verify_btn.click(
                 fn=run_gradio_verify,
                 inputs=[img_in, cap_in, gradcam_chk],

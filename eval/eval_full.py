@@ -626,11 +626,14 @@ def run_full_evaluation(config_path: str | Path | None = None) -> dict[str, Any]
         np.savez_compressed(fk_cache_path, X_train=X_train, y_train=y_train, X_test=X_test, y_test=y_test)
         logger.info("Cached Fakeddit multimodal features to %s", fk_cache_path)
 
-    # Fit FusionEngine with Isotonic calibration & save production artifact
+    # Fit Fakeddit ablation/benchmark model in out_dir without overwriting multi-domain production fusion_model.joblib
     fusion_engine = FusionEngine(cfg)
+    fusion_engine.classifier = None
+    fusion_engine.scaler = None
+    fusion_engine.calibrator = None
     fit_meta = fusion_engine.fit(X_train, y_train, calibration_method="isotonic")
-    saved_fusion_path = fusion_engine.save_model()
-    logger.info("Saved calibrated FusionEngine artifact to %s", saved_fusion_path)
+    saved_fusion_path = fusion_engine.save_model(out_dir / "fakeddit_fusion_eval.joblib")
+    logger.info("Saved Fakeddit evaluation FusionEngine artifact to %s", saved_fusion_path)
 
     # Compute raw vs calibrated probabilities on held-out Fakeddit test split
     X_test_scaled = fusion_engine.scaler.transform(X_test)

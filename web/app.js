@@ -13,6 +13,7 @@ const resultsSection = document.getElementById("resultsSection");
 
 let selectedFile = null;
 let selectedPreviewUrl = null;
+let captionFromDemo = false;
 
 const VERDICT_DESCRIPTIONS = {
   AUTHENTIC: "Visual, forensic, and contextual signals align with genuine media.",
@@ -45,13 +46,19 @@ async function checkHealth() {
   }
 }
 
-function setSelectedFile(file) {
+function setSelectedFile(file, isDemo = false) {
   selectedFile = file;
   if (selectedPreviewUrl) URL.revokeObjectURL(selectedPreviewUrl);
   selectedPreviewUrl = URL.createObjectURL(file);
   previewImg.src = selectedPreviewUrl;
   previewImg.classList.remove("hidden");
   dropText.textContent = `${file.name} (${Math.round(file.size / 1024)} KB)`;
+  if (!isDemo && captionFromDemo) {
+    captionInput.value = "";
+    captionFromDemo = false;
+  }
+  resultsSection.classList.add("hidden");
+  statusMsg.textContent = "";
   verifyBtn.disabled = false;
 }
 
@@ -95,27 +102,48 @@ function buildCanvasDemo(kind) {
       }
     }
     canvas.toBlob((blob) => {
-      setSelectedFile(new File([blob], "demo_spliced.jpg", { type: "image/jpeg" }));
+      setSelectedFile(new File([blob], "demo_spliced.jpg", { type: "image/jpeg" }), true);
       captionInput.value = "BREAKING!! SHOCKING COVERUP EXPOSED AT THE PORT!! SHARE NOW!!";
+      captionFromDemo = true;
     }, "image/jpeg", 0.96);
   } else {
-    ctx.fillStyle = "#f0f5ff";
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, 140);
+    skyGrad.addColorStop(0, "#cfe2ff");
+    skyGrad.addColorStop(1, "#eaf3ff");
+    ctx.fillStyle = skyGrad;
     ctx.fillRect(0, 0, 224, 224);
-    ctx.fillStyle = "#236e41";
-    ctx.fillRect(0, 140, 224, 84);
-    ctx.fillStyle = "#fac828";
+
+    const grassGrad = ctx.createLinearGradient(0, 140, 0, 224);
+    grassGrad.addColorStop(0, "#3b7d54");
+    grassGrad.addColorStop(1, "#25583a");
+    ctx.fillStyle = grassGrad;
+    ctx.fillRect(0, 138, 224, 86);
+
+    const sunGrad = ctx.createRadialGradient(170, 48, 2, 170, 48, 28);
+    sunGrad.addColorStop(0, "#ffe066");
+    sunGrad.addColorStop(0.6, "#f7c948");
+    sunGrad.addColorStop(1, "rgba(247, 201, 72, 0)");
+    ctx.fillStyle = sunGrad;
     ctx.beginPath();
-    ctx.arc(170, 48, 22, 0, Math.PI * 2);
+    ctx.arc(170, 48, 28, 0, Math.PI * 2);
     ctx.fill();
     canvas.toBlob((blob) => {
-      setSelectedFile(new File([blob], "demo_claim.png", { type: "image/png" }));
+      setSelectedFile(new File([blob], "demo_claim.png", { type: "image/png" }), true);
       captionInput.value = "NASA and NOAA confirmed that 2023 was the warmest calendar year on record globally since 1880.";
+      captionFromDemo = true;
     }, "image/png");
   }
 }
 
 document.getElementById("demoSplicedBtn").addEventListener("click", () => buildCanvasDemo("spliced"));
 document.getElementById("demoClaimBtn").addEventListener("click", () => buildCanvasDemo("claim"));
+captionInput.addEventListener("input", () => {
+  captionFromDemo = false;
+});
+document.getElementById("clearCaptionBtn").addEventListener("click", () => {
+  captionInput.value = "";
+  captionFromDemo = false;
+});
 
 verifyBtn.addEventListener("click", async () => {
   if (!selectedFile) return;

@@ -249,6 +249,8 @@ class FusionEngine:
         self.classifier = payload["classifier"]
         self.calibrator = payload.get("calibrator")
         self.model_metadata = payload.get("metadata", {})
+        if self.model_metadata.get("calibration_method"):
+            self.calibration_method = str(self.model_metadata["calibration_method"]).lower()
 
     def _active_normalized_weights(self, has_text: bool) -> dict[str, float]:
         """Compute normalized signal weights, dropping inactive text weights when absent."""
@@ -404,7 +406,11 @@ class FusionEngine:
             and "INCONSISTENT_EXIF_DATES" not in meta_flags
             and feat_dict["has_hard_ai_metadata"] == 0
         )
-        exif_vs_clip_conflict = camera_exif_clean and 0.60 <= feat_dict["image_synth_score"] < 0.85
+        exif_vs_clip_conflict = (
+            camera_exif_clean
+            and feat_dict["ela_tamper_score"] < 0.45
+            and feat_dict["image_synth_score"] >= 0.60
+        )
         if exif_vs_clip_conflict:
             reasons.append("camera_exif_conflicts_with_clip_synthetic")
 
@@ -513,12 +519,10 @@ class FusionEngine:
             or "C2PA_VALIDATION_FAILED" in set(metadata_result.get("flags", []))
         )
         is_inauthentic = (
-            (cal_prob >= 0.50 or has_hard_override)
-            if used_trained
-            else (
-                cal_prob >= 0.50
-                or max(p_synthetic, p_manipulated) >= max(self.synthetic_threshold, self.manipulated_threshold)
-            )
+            cal_prob >= 0.50
+            or has_hard_override
+            or p_synthetic >= self.synthetic_threshold
+            or p_manipulated >= self.manipulated_threshold
         )
 
         if has_conflict or is_weak:

@@ -46,8 +46,11 @@
         </div>
 
         <div class="card">
-          <h2>2. Caption / Claim (Optional)</h2>
-          <textarea id="captionInput" rows="6" placeholder="Paste the accompanying post caption, news headline, or claim..."></textarea>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.65rem;">
+            <h2 style="margin:0;">2. Caption / Claim (Optional)</h2>
+            <button id="clearCaptionBtn" type="button" class="btn-secondary">Clear Caption</button>
+          </div>
+          <textarea id="captionInput" rows="6" placeholder="Optional: leave blank to verify image pixels & metadata alone, or paste a caption/claim..."></textarea>
           <label class="checkbox-row">
             <input id="gradcamToggle" type="checkbox" checked />
             <span>Generate Grad-CAM visual saliency overlay</span>
